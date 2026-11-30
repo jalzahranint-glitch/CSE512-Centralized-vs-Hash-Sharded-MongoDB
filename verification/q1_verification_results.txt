@@ -1,0 +1,47 @@
+Q1 100K
+Centralized total: 1
+Distributed total: 1
+Centralized returned: 1
+Distributed returned: 1
+Record comparison: PASS
+Count comparison: PASS
+Result: PASS
+
+Q1 500K
+Centralized total: 1
+Distributed total: 1
+Centralized returned: 1
+Distributed returned: 1
+Record comparison: PASS
+Count comparison: PASS
+Result: PASS
+
+Q1 1M
+Centralized total: 1
+Distributed total: 1
+Centralized returned: 1
+Distributed returned: 1
+Record comparison: PASS
+Count comparison: PASS
+Result: PASS
+
+Q1 Repeated Vehicle
+Centralized total: 2
+Distributed total: 2
+Centralized returned: 2
+Distributed returned: 2
+Record comparison: PASS
+Count comparison: PASS
+Result: PASS
+
+Q1 Top 10 Records
+Centralized total: 113
+Distributed total: 113
+Centralized returned: 10
+Distributed returned: 10
+Record comparison: PASS
+Count comparison: PASS
+Result: PASS
+
+Tests passed: 5 of 5
+Overall: PASS
