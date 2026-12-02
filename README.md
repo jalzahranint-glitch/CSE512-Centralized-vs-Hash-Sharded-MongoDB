@@ -9,17 +9,38 @@ This project compares query performance between a centralized MongoDB database a
 
 We used NYC school-zone speed camera violation data with three dataset sizes: 100K, 500K, and 1M records.
 
+Vehicle identifiers were pseudonymized using HMAC-SHA-256. MongoDB used vehicle_hash as the hashed shard key for data distribution.
+
 ## Technologies
 
 - MongoDB 8.0
 - Python and PyMongo
 - JavaScript and mongosh
 - Docker and Docker Compose
+- HMAC-SHA-256
+- MongoDB explain()
+- MongoDB Database Profiler
 
 ## Project Structure
 
 - Centralized: Data preprocessing, database implementation, queries, and results.
 - Distributed: Four-shard MongoDB system, queries, benchmarks, execution plans, and fault tolerance experiments.
+
+## System Architecture
+
+Both MongoDB systems were deployed on the same physical computer using Docker.
+
+The centralized system used a single MongoDB server with a hashed index on vehicle_hash.
+
+The distributed system used:
+
+- One mongos query router.
+- One single-member config server replica set.
+- Four hash-based shards.
+- Single-member replica sets for Shards 1, 2, and 3.
+- A three-member replica set for Shard 4 after the replication experiment.
+
+The two secondary members were added to Shard 4 only after completing the main performance experiments.
 
 ## Queries
 
@@ -31,25 +52,68 @@ We used NYC school-zone speed camera violation data with three dataset sizes: 10
 
 ## Evaluation
 
-We used five warm-up runs and 30 measured runs to compare median and P95 query latency.
+We used five warm-up runs and 30 measured runs for each query and dataset size to compare median and P95 client-side query latency.
 
-We also examined indexing, data distribution, shard participation, and server execution time.
+Server execution time was measured separately using MongoDB Database Profiler, with five warm-up runs and ten measured runs.
+
+We also examined:
+
+- Index usage and execution plans.
+- Documents and keys examined.
+- Data distribution and shard participation.
+- Data-volume scalability.
+- Fault tolerance and automatic failover.
+- Query result verification.
 
 ## Fault Tolerance
 
-We tested shard failure and recovery.
+Initially, all four shards used single-member replica sets.
 
-We then added two secondary members to Shard 4 and tested automatic failover.
+Stopping Shard 4 caused all 15 query tests to fail with timeouts. After restarting Shard 4, all 15 tests passed, and the record counts remained unchanged.
 
-The other three shards remained single-member replica sets.
+After completing the main performance experiments, we added two secondary members to Shard 4 to create a three-member replica set.
+
+Stopping the original primary triggered the election of shard4b as the new primary. All 15 query tests passed after the election, and the original member later rejoined as a secondary.
+
+Automatic failover was tested only on Shard 4. The other three shards and the config server remained single-member replica sets.
+
+## Consistency and Result Verification
+
+The distributed system used primary read preference and local read concern.
+
+All five selected Q1 verification tests passed.
+
+All 12 comparisons of the saved top 10 results for Q2-Q5 produced equivalent results across the three dataset sizes.
+
+For Q3, the order of borough names differed in some arrays, but the values were equivalent.
+
+Separate consistency testing between primary and secondary members was not performed.
 
 ## Main Findings
 
 Hash-based sharding distributed records almost evenly across four shards.
 
-Q1 targeted one shard, while Q2-Q5 involved all four shards.
+Q1 targeted a single shard, while Q2-Q5 involved all four shards.
 
-Query performance depended on the query type and dataset size. Sharding did not always outperform the centralized system.
+Q1 maintained a median latency of 1 ms in both systems at the measurement resolution.
+
+The distributed system performed better for Q4 across all dataset sizes.
+
+For Q3 at 1M records, the distributed system had a lower median latency but a higher P95 latency.
+
+The centralized system performed better for Q2 and Q5 at larger dataset sizes.
+
+Adding a hashed index improved Q1 query efficiency in the centralized system.
+
+Sharding did not always outperform the centralized system. Performance depended on the query type and dataset size.
+
+## Limitations
+
+- Both systems ran on the same physical computer.
+- Scalability was evaluated by increasing data volume rather than the number of shards.
+- Throughput and concurrent workloads were not evaluated.
+- Automatic failover was tested only on Shard 4.
+- Result verification was limited to selected query results.
 
 ## Reproducibility
 
@@ -67,6 +131,5 @@ See the README files inside Centralized and Distributed for additional details.
 
 Team 1
 
-Taequanson Clarke
-
-Jawaher Alzahrani
+- Taequanson Clarke
+- Jawaher Alzahrani
