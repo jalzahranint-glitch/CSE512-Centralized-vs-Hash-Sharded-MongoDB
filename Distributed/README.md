@@ -83,7 +83,7 @@ across all three dataset sizes.
 
 The Docker Compose configuration is in compose.yaml.
 
-From the CSE512_GitHub_Final root directory,
+From the project root directory,
 start the existing containers:
 
 docker compose -p nyc-mongo-distributed \

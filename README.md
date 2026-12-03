@@ -25,6 +25,7 @@ Vehicle identifiers were pseudonymized using HMAC-SHA-256. MongoDB used vehicle_
 
 - Centralized: Data preprocessing, database implementation, queries, and results.
 - Distributed: Four-shard MongoDB system, queries, benchmarks, execution plans, and fault tolerance experiments.
+- verification: Q1 verification scripts and results comparing selected records between the centralized and distributed MongoDB systems.
 
 ## System Architecture
 

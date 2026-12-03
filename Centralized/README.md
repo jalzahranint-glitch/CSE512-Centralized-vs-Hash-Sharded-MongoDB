@@ -17,6 +17,7 @@ violations using datasets of 100,000, 500,000, and
 - Collections: violations_100k, violations_500k, violations_1m
 - Architecture: Single MongoDB server
 - Vehicle identifier: Pseudonymized vehicle_hash
+- Index: Hashed index on vehicle_hash
 
 ## Queries
 Five queries (Q1-Q5) are used to analyze traffic violations.
@@ -46,3 +47,20 @@ the performance of hash-based sharding.
 
 The data and Docker environment must be configured before
 reproducing the experiments.
+
+## Index Comparison Results
+
+- Q1_Without_Index_All_Datasets.txt: Q1 results before adding the hashed index.
+- Q1_Index_Comparison.txt: Q1 performance comparison before and after indexing.
+- Q2_All_Datasets.txt through Q5_All_Datasets.txt: Query results before adding the hashed index.
+- Q2_to_Q5_After_Index.txt: Q2-Q5 results after adding the hashed index.
+
+The hashed index improved Q1 performance, while Q2-Q5 continued to use collection scans in our experiments.
+
+## Actual Query Results
+
+- results/Q1_1M_Actual_Results.txt: Actual Q1
+  violation records for the 1M dataset.
+
+The returned records match the corresponding
+distributed MongoDB query results.
