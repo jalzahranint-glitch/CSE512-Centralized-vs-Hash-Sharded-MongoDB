@@ -134,3 +134,34 @@ Team 1
 
 - Taequanson Clarke
 - Jawaher Alzahrani
+## Automated Quality Checks
+
+The project includes automated checks for:
+
+- Python dependency availability.
+- Python source code syntax.
+- Benchmark result completeness and consistency.
+- Continuous integration using GitHub Actions.
+
+### Installation and Testing
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+### Database Integration Verification
+
+With both MongoDB environments running:
+
+```bash
+python verification/q1_verify_results.py
+```
+
+The distributed environment requires a healthy primary
+in each shard replica set.
+
+The automated quality checks do not require a running
+MongoDB cluster and do not replace integration testing.
