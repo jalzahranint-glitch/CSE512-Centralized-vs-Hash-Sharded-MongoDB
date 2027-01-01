@@ -16,4 +16,6 @@ python -m unittest discover -s tests -v
 echo "=== MongoDB Integration Tests ==="
 python verification/q1_verify_results.py
 
+python verification/verify_all_queries.py
+
 echo "=== ALL CHECKS PASSED ==="
