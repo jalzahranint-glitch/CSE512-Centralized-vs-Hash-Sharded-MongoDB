@@ -134,3 +134,64 @@ Team 1
 
 - Taequanson Clarke
 - Jawaher Alzahrani
+## Automated Quality Checks
+
+The project includes automated checks for:
+
+- Python dependency availability.
+- Python source code syntax.
+- Benchmark result completeness and consistency.
+- Continuous integration using GitHub Actions.
+
+### Installation and Testing
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+### Database Integration Verification
+
+With both MongoDB environments running:
+
+```bash
+python verification/q1_verify_results.py
+```
+
+The distributed environment requires a healthy primary
+in each shard replica set.
+
+The automated quality checks do not require a running
+MongoDB cluster and do not replace integration testing.
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[NYC Traffic Dataset] --> B[Data Cleaning]
+    B --> C[HMAC-SHA256 Pseudonymization]
+    C --> D[Centralized MongoDB]
+    C --> E[Mongos Router]
+    E -. Metadata .-> F[Config Server]
+    E --> S1[Shard 1]
+    E --> S2[Shard 2]
+    E --> S3[Shard 3]
+    E --> S4[Shard 4 Replica Set]
+    S4 --> R1[Replica Member B]
+    S4 --> R2[Replica Member C]
+    D --> G[Performance Benchmark]
+    E --> G
+    G --> H[Median and P95 Analysis]
+```
+
+### Architecture Highlights
+
+- Hash-based partitioning across four shards.
+- Vehicle identifier pseudonymization.
+- Centralized and distributed query benchmarking.
+- Replica set failover demonstrated on Shard 4.
+- Automated quality checks with GitHub Actions.
+
+Replication is limited to Shard 4 in this experiment.
